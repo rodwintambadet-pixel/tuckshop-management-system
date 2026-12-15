@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment - Never commit
+venv/
+.venv/
+
+# Django
+*.log
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/
+
+#Environment secrets - Never commit
+.env
+.env.local
+settings_local.py
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
