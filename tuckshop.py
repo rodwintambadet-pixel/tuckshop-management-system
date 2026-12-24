@@ -1,0 +1,64 @@
+stock = [
+    {"name": "Green Bar Soap - Sunlight", "category": "Household", "quantity": 30, "price": 1.20},
+    {"name": "Popticorns", "category": "Snacks", "quantity": 30, "price": 0.50},
+    {"name": "Spuds - Tomato", "category": "Snacks", "quantity": 30, "price": 0.50},
+    {"name": "Spuds - Chutney", "category": "Snacks", "quantity": 25, "price": 0.50},
+    {"name": "Cooking Oil 2L", "category": "Cooking", "quantity": 18, "price": 3.50},
+]
+
+def add_product(name, category, quantity, price):
+    product = {"name" : name, "category" : category, "quantity" : quantity, "price" : price}
+    stock.append(product)
+    print(f"Added: {name}")
+
+def sell_product(name, amount):
+    for product in stock:
+        if product["name"].lower() == name.lower():
+            product["quantity"] = product["quantity"] - amount
+            print(f"Sold {amount} x {product['name']}. Left: {product['quantity']}")
+            return
+    print(f"Product {name} not found")
+
+def total_stock_value():
+    total = 0
+    for product in stock:
+        total = total + (product["quantity"] * product["price"])
+    return total
+
+def show_stock():
+    print("\n--- Current Stock ---")
+    for product in stock:
+        print(f"{product['name']} | {product['category']} | Qty: {product['quantity']} | ${product['price']}")
+print(f"Total Value: ${total_stock_value()}")
+print("---------------------\n")
+
+# THE MENU
+while True:
+    print("1. Show Stock")
+    print("2. Add Product")
+    print("3. Sell product")
+    print("4. Show stock Value")
+    print("5. Exit")
+
+    choice = input("Choose an option (1-5): ")
+
+    if choice == "1":
+        show_stock()
+    elif choice == "2":
+        name = input("Product name: ")
+        category = input("Category: ")
+        quantity = int(input("Quantity: "))
+        price = float(input("Price: "))
+        add_product(name, category, quantity, price)
+    elif choice == "3":
+        name = input("Product to sell: ")
+        amount = int(input("How many? "))
+        sell_product(name, amount)
+    elif choice == "4":
+        print(f"Total Value: ${total_stock_value()}")
+    elif choice == "5":
+        print("Goodbye! System Closed.")
+        break
+    else:
+        print("invalid choice, try 1-5") 
+     
