@@ -10,7 +10,7 @@ def add_product(name, category, quantity, price):
     product = {"name" : name, "category" : category, "quantity" : quantity, "price" : price}
     stock.append(product)
     print(f"Added: {name}")
-
+ 
 def sell_product(name, amount):
     for product in stock:
         if product["name"].lower() == name.lower():
@@ -40,23 +40,29 @@ while True:
     print("4. Show stock Value")
     print("5. Exit")
 
-    choice = input("Choose an option (1-5): ")
+    choice_input = input("Choose an option (1-5): ")
 
-    if choice == "1":
+    try:
+        choice = int(choice_input)
+    except ValueError:
+      print("Please enter a number 1-5, not letters")
+      continue
+
+    if choice == 1:
         show_stock()
-    elif choice == "2":
+    elif choice == 2:
         name = input("Product name: ")
         category = input("Category: ")
         quantity = int(input("Quantity: "))
         price = float(input("Price: "))
         add_product(name, category, quantity, price)
-    elif choice == "3":
+    elif choice == 3:
         name = input("Product to sell: ")
         amount = int(input("How many? "))
         sell_product(name, amount)
-    elif choice == "4":
+    elif choice == 4:
         print(f"Total Value: ${total_stock_value()}")
-    elif choice == "5":
+    elif choice == 5:
         print("Goodbye! System Closed.")
         break
     else:
