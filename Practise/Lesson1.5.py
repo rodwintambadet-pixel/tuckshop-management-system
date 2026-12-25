@@ -1,0 +1,35 @@
+stock = []
+
+def add_product(name, category, quantity, price):
+    product = {
+        "name": name,
+        "category": category,
+        "quantity": quantity,
+        "price": price
+    }
+    stock.append(product)
+    print(f"Added: {name} - {category} - Qty: {quantity} - ${price}")
+
+# These are products we already have
+add_product("Green Bar Soap - Sunlight", "Household", 30, 1.20)
+add_product("Popticorn", "Snack" , 30,0.50)
+add_product("Spuds - Tomato", "Snack", 30, 0.50)
+
+# This is the NEW product added after the system was created 
+# I just told Meta this about 1 minute ago from last edited, and nothing required rebuilding 
+add_product("Spuds - Chutney", "Snack", 25,0.50)
+add_product("Cooking Oil", "Cooking", 18, 3.50  )
+
+print("---")
+print("Total products in system:", len(stock))
+print(stock)
+
+# Lesson 1.5 - total stock value
+def total_stock_value():
+    total = 0
+    for product in stock:
+        total = total + (product["quantity"] * product["price"])
+    return total
+
+print("---")
+print("Total money on shelf: $", total_stock_value() )
