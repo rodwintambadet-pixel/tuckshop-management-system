@@ -1,3 +1,6 @@
+from multiprocessing import Value
+
+
 stock = [
     {"name": "Green Bar Soap - Sunlight", "category": "Household", "quantity": 30, "price": 1.20},
     {"name": "Popticorns", "category": "Snacks", "quantity": 30, "price": 0.50},
@@ -51,10 +54,25 @@ while True:
     if choice == 1:
         show_stock()
     elif choice == 2:
-        name = input("Product name: ")
-        category = input("Category: ")
-        quantity = int(input("Quantity: "))
-        price = float(input("Price: "))
+        name = input("Product name: ").strip()
+        category = input("Category: ").strip()
+        if name == "" or category == "":
+            print("Name and category cannot be empty.")
+            continue
+        try:
+            quantity = int(input("Quantity: "))
+        except ValueError:
+            print("Quantity must be a number.")
+            continue
+        try:
+            price = float(input("Price: "))
+        except ValueError:
+            print("Price must be a number")
+            continue
+        if quantity < 0 or price < 0:
+            print("quantity and price cant be negative ")
+            continue
+
         add_product(name, category, quantity, price)
     elif choice == 3:
         name = input("Product to sell: ")
