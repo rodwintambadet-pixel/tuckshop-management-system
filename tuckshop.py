@@ -75,8 +75,17 @@ while True:
 
         add_product(name, category, quantity, price)
     elif choice == 3:
-        name = input("Product to sell: ")
-        amount = int(input("How many? "))
+        name = input("Product to sell: ").strip()
+        if name == "":
+            print("Product name cannot be empty.")
+            continue
+        try:
+            amount = int(input("How many? "))
+        except ValueError:
+            print("Quantity must be a whole number.")
+            continue
+        if amount <= 0:
+            print("Quantity must be more than 0")
         sell_product(name, amount)
     elif choice == 4:
         print(f"Total Value: ${total_stock_value()}")
